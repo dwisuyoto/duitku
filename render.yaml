@@ -1,0 +1,20 @@
+# Blueprint Render — deploy otomatis.
+# Di Render: New + → Blueprint → pilih repo ini.
+services:
+  - type: web
+    name: duitku
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/sehat
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true      # Render membuat nilai acak otomatis
+      - key: TURSO_URL
+        sync: false              # isi manual di dashboard
+      - key: TURSO_TOKEN
+        sync: false              # isi manual di dashboard

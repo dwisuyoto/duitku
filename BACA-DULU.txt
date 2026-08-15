@@ -1,0 +1,21 @@
+DUITKU - PAKET UNGGAH KE GITHUB
+================================
+
+Semua file di sini sudah RATA (tanpa folder), siap diunggah dari HP.
+
+CARA PAKAI:
+1. Ekstrak ZIP ini
+2. Buka github.com/new, buat repo bernama "duitku", pilih Public
+3. Ketuk "uploading an existing file"
+4. Pilih SEMUA file .js .json .css .html .yaml .md (11 file)
+5. Commit changes
+6. Ikuti DEPLOY.md Bagian 1 (Turso) dan Bagian 3 (Render)
+
+Panduan lengkap ada di DEPLOY-DARI-HP.md
+
+CATATAN gitignore.txt:
+Setelah diunggah, ubah namanya di GitHub jadi .gitignore (pakai titik depan).
+Kalau merepotkan, boleh dilewati - tidak wajib.
+
+JANGAN unggah: node_modules, file *.db
+(memang tidak disertakan di ZIP ini)

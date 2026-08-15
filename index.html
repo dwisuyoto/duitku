@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DuitKu — Pencatat Keuangan Pribadi</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+
+<!-- ============ HALAMAN AUTH ============ -->
+<div id="auth-page" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">💰</div>
+      <div>
+        <h1>DuitKu</h1>
+        <p>Catat keuangan pribadimu, rapi & terkendali.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-auth-tab="masuk">Masuk</button>
+      <button class="tab" data-auth-tab="daftar">Daftar</button>
+    </div>
+
+    <form id="form-masuk" class="auth-form">
+      <label>Username
+        <input name="username" autocomplete="username" placeholder="misal: budi" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" placeholder="••••••" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+      <p class="auth-hint">Belum punya akun? Klik tab <b>Daftar</b> di atas.</p>
+    </form>
+
+    <form id="form-daftar" class="auth-form hidden">
+      <label>Nama lengkap
+        <input name="nama" placeholder="Budi Santoso" required>
+      </label>
+      <label>Username
+        <input name="username" autocomplete="username" placeholder="minimal 3 karakter" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="new-password" placeholder="minimal 6 karakter" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Buat Akun</button>
+      <p class="auth-hint">Akun baru otomatis dapat 13 kategori siap pakai.</p>
+    </form>
+
+    <div id="auth-error" class="alert hidden"></div>
+  </div>
+</div>
+
+<!-- ============ APLIKASI ============ -->
+<div id="app" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span class="brand-logo sm">💰</span> DuitKu</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="dasbor"><span>📊</span> Dasbor</button>
+      <button class="nav-item" data-page="transaksi"><span>🧾</span> Transaksi</button>
+      <button class="nav-item" data-page="anggaran"><span>🎯</span> Anggaran</button>
+      <button class="nav-item" data-page="kategori"><span>🏷️</span> Kategori</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <div class="avatar" id="avatar">B</div>
+        <div class="user-meta">
+          <strong id="user-nama">—</strong>
+          <small id="user-username">—</small>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block" id="btn-keluar">Keluar</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btn-menu">☰</button>
+      <div class="topbar-title">
+        <h2 id="page-title">Dasbor</h2>
+        <small id="page-sub">Ringkasan keuanganmu</small>
+      </div>
+      <div class="topbar-actions">
+        <div class="periode">
+          <input type="month" id="filter-bulan">
+        </div>
+        <button class="btn btn-primary" id="btn-tambah">+ Transaksi</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- DASBOR -->
+      <section class="page" id="page-dasbor">
+        <div class="stat-grid">
+          <div class="stat-card income">
+            <div class="stat-ic">⬇️</div>
+            <div><small>Pemasukan bulan ini</small><strong id="s-pemasukan">Rp 0</strong></div>
+          </div>
+          <div class="stat-card expense">
+            <div class="stat-ic">⬆️</div>
+            <div><small>Pengeluaran bulan ini</small><strong id="s-pengeluaran">Rp 0</strong></div>
+          </div>
+          <div class="stat-card diff">
+            <div class="stat-ic">⚖️</div>
+            <div><small>Selisih bulan ini</small><strong id="s-selisih">Rp 0</strong></div>
+          </div>
+          <div class="stat-card balance">
+            <div class="stat-ic">🏦</div>
+            <div><small>Saldo total</small><strong id="s-saldo">Rp 0</strong></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Arus Kas 6 Bulan Terakhir</h3></div>
+            <div class="card-body">
+              <div id="chart-bulan" class="chart"></div>
+              <div class="legend">
+                <span><i class="dot" style="background:#34d399"></i>Pemasukan</span>
+                <span><i class="dot" style="background:#fb7185"></i>Pengeluaran</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Pengeluaran per Kategori</h3></div>
+            <div class="card-body"><div id="chart-kategori"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Transaksi Terakhir</h3>
+            <button class="btn btn-ghost btn-sm" data-goto="transaksi">Lihat semua →</button>
+          </div>
+          <div class="card-body pad0"><div id="list-terakhir"></div></div>
+        </div>
+      </section>
+
+      <!-- TRANSAKSI -->
+      <section class="page hidden" id="page-transaksi">
+        <div class="card">
+          <div class="card-head wrap">
+            <h3>Semua Transaksi</h3>
+            <div class="filters">
+              <input type="search" id="f-cari" placeholder="🔍 Cari catatan...">
+              <select id="f-jenis">
+                <option value="">Semua jenis</option>
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+              </select>
+              <select id="f-kategori"><option value="">Semua kategori</option></select>
+              <a class="btn btn-ghost btn-sm" href="/api/ekspor">⬇ CSV</a>
+            </div>
+          </div>
+          <div class="card-body pad0"><div id="list-transaksi"></div></div>
+        </div>
+      </section>
+
+      <!-- ANGGARAN -->
+      <section class="page hidden" id="page-anggaran">
+        <div class="card">
+          <div class="card-head">
+            <h3>Anggaran Bulanan</h3>
+            <button class="btn btn-primary btn-sm" id="btn-tambah-anggaran">+ Set Anggaran</button>
+          </div>
+          <div class="card-body"><div id="list-anggaran"></div></div>
+        </div>
+      </section>
+
+      <!-- KATEGORI -->
+      <section class="page hidden" id="page-kategori">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Tambah Kategori</h3></div>
+            <div class="card-body">
+              <form id="form-kategori" class="stack">
+                <label>Nama kategori<input name="nama" placeholder="misal: Kopi" required></label>
+                <label>Jenis
+                  <select name="jenis">
+                    <option value="pengeluaran">Pengeluaran</option>
+                    <option value="pemasukan">Pemasukan</option>
+                  </select>
+                </label>
+                <div class="row">
+                  <label style="flex:1">Ikon (emoji)<input name="ikon" value="🏷️" maxlength="4"></label>
+                  <label>Warna<input name="warna" type="color" value="#6366f1"></label>
+                </div>
+                <button class="btn btn-primary" type="submit">Simpan Kategori</button>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Daftar Kategori</h3></div>
+            <div class="card-body"><div id="list-kategori"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ MODAL TRANSAKSI ============ -->
+<div class="modal-backdrop hidden" id="modal-trx">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-trx-judul">Tambah Transaksi</h3>
+      <button class="icon-btn" data-close>✕</button>
+    </div>
+    <form id="form-trx" class="modal-body stack">
+      <input type="hidden" name="id">
+      <div class="segmented">
+        <label><input type="radio" name="jenis" value="pengeluaran" checked><span>⬆️ Pengeluaran</span></label>
+        <label><input type="radio" name="jenis" value="pemasukan"><span>⬇️ Pemasukan</span></label>
+      </div>
+      <label>Jumlah (Rp)
+        <input name="jumlah" id="in-jumlah" inputmode="numeric" placeholder="0" required>
+      </label>
+      <div class="row">
+        <label style="flex:1">Tanggal<input name="tanggal" type="date" required></label>
+        <label style="flex:1">Kategori<select name="kategori_id" id="sel-kategori"></select></label>
+      </div>
+      <label>Catatan<input name="catatan" placeholder="opsional, misal: makan siang"></label>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL ANGGARAN ============ -->
+<div class="modal-backdrop hidden" id="modal-anggaran">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Set Anggaran</h3>
+      <button class="icon-btn" data-close>✕</button>
+    </div>
+    <form id="form-anggaran" class="modal-body stack">
+      <label>Kategori pengeluaran<select name="kategori_id" id="sel-anggaran" required></select></label>
+      <label>Batas per bulan (Rp)<input name="jumlah" id="in-anggaran" inputmode="numeric" placeholder="0" required></label>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+<script src="/app.js"></script>
+</body>
+</html>

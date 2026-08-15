@@ -1,0 +1,28 @@
+{
+  "name": "duitku",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed-demo.js"
+  },
+  "keywords": [
+    "keuangan",
+    "budget",
+    "express",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "DuitKu — aplikasi web pencatat keuangan pribadi (Express + SQLite/Turso)",
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
